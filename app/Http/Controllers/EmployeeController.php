@@ -22,6 +22,7 @@ class EmployeeController extends Controller
 
         return view('employees.index', [
             'employees' => Employee::listing($filters, (int) ($filters['per_page'] ?? 10)),
+            'stats' => Employee::stats(),
             // Only the two columns the dropdowns need.
             'departments' => Department::orderBy('name')->get(['id', 'name']),
             'designations' => Designation::orderBy('title')->get(['id', 'title']),

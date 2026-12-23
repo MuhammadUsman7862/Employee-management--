@@ -80,6 +80,23 @@ class EmployeeListingTest extends TestCase
             ->assertViewHas('employees', fn ($p) => $p->count() === 15 && $p->perPage() === 25);
     }
 
+    public function test_index_displays_employee_summary_stats(): void
+    {
+        $this->employee(['is_active' => true]);
+        $this->employee(['is_active' => false]);
+        $trashed = $this->employee(['is_active' => true]);
+        $trashed->delete();
+
+        $this->get('/employees')
+            ->assertOk()
+            ->assertViewHas('stats', [
+                'total' => 2,
+                'active' => 1,
+                'inactive' => 1,
+                'trashed' => 1,
+            ]);
+    }
+
     /* ---------------- 2. Search ---------------- */
 
     public function test_search_by_name_email_and_employee_code(): void
@@ -333,8 +350,8 @@ class EmployeeListingTest extends TestCase
         $many = $countQueries();
 
         $this->assertSame($few, $many);
-        // count + employees + departments + designations + the two dropdown lists
-        $this->assertLessThanOrEqual(6, $many);
+        // count + employees + departments + designations + the two dropdown lists + summary stats
+        $this->assertLessThanOrEqual(7, $many);
     }
 
     public function test_page_never_loads_relations_lazily(): void

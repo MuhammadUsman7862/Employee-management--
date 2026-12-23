@@ -30,6 +30,41 @@
     <a href="{{ route('employees.create') }}" class="btn btn-primary">+ Add Employee</a>
 </div>
 
+<div class="row g-3 mb-3">
+    <div class="col-sm-6 col-xl-3">
+        <a href="{{ route('employees.index') }}" class="card text-decoration-none h-100">
+            <div class="card-body">
+                <div class="text-muted small">Total employees</div>
+                <div class="fs-3 fw-bold text-dark">{{ $stats['total'] }}</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a href="{{ route('employees.index') }}" class="card text-decoration-none h-100">
+            <div class="card-body">
+                <div class="text-muted small">Active accounts</div>
+                <div class="fs-3 fw-bold text-success">{{ $stats['active'] }}</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a href="{{ route('employees.index') }}" class="card text-decoration-none h-100">
+            <div class="card-body">
+                <div class="text-muted small">Inactive accounts</div>
+                <div class="fs-3 fw-bold text-secondary">{{ $stats['inactive'] }}</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a href="{{ route('employees.index', ['trashed' => 'only']) }}" class="card text-decoration-none h-100">
+            <div class="card-body">
+                <div class="text-muted small">In trash</div>
+                <div class="fs-3 fw-bold text-dark">{{ $stats['trashed'] }}</div>
+            </div>
+        </a>
+    </div>
+</div>
+
 <form method="GET" action="{{ route('employees.index') }}" class="card card-body mb-3">
     <div class="row g-3">
         <div class="col-lg-4">

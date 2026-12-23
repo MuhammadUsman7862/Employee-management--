@@ -26,6 +26,7 @@ class Employee extends Model
     public const SORTS = ['name', 'joining_date', 'department'];
 
     // Table name and primary key follow Laravel conventions (employees / id),
+
     // so we do not need to set $table or $primaryKey here.
 
     protected $fillable = [
@@ -47,14 +48,14 @@ class Employee extends Model
     // Attribute casting
     protected $casts = [
         'date_of_birth' => 'date',
-        'hire_date'     => 'date',
-        'salary'        => 'decimal:2',
-        'is_active'     => 'boolean',
+        'hire_date' => 'date',
+        'salary' => 'decimal:2',
+        'is_active' => 'boolean',
     ];
 
-    /* ------------------------------------------------------------------
-     | Model events
-     * ----------------------------------------------------------------*/
+    /*
+    Model events
+    */
     protected static function booted(): void
     {
         // Auto-generate an employee code when none is given.
